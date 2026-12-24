@@ -17,6 +17,10 @@ main::before{content:"";position:absolute;inset:14px;border:1px solid #23483a;po
 .branche{position:absolute;display:block}
 .haut{top:10px;right:10px;width:min(66vw,460px)}
 .bas{bottom:10px;left:10px;width:min(46vw,320px);transform:rotate(180deg)}
+.baies{position:absolute;z-index:1;top:calc(10px + min(66vw,460px)*.13 - 26px);right:calc(10px + min(66vw,460px)*.12 - 26px);width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;cursor:default;-webkit-tap-highlight-color:transparent}
+.baies:focus-visible{outline:1px solid #a3292f}
+.baies::after{content:"";position:absolute;inset:20px;border-radius:50%;background:#d9a441;opacity:0;transition:opacity .4s}
+.baies.arme::after{opacity:1}
 .message{position:relative;animation:arrive 1.2s ease-out}
 h1{margin:0 0 28px;font-size:clamp(39px,10.6vw,66px);line-height:1.1;font-weight:500}
 p{margin:0 0 20px;text-wrap:balance}
@@ -29,6 +33,8 @@ p{margin:0 0 20px;text-wrap:balance}
 <body>
 <main>
 <img class="branche haut" src="branche.svg" alt=""><img class="branche bas" src="branche.svg" alt="">
+<button class="baies" id="baies" type="button" aria-label="Surprise sonore"></button>
+<audio id="son" src="son.mp3" preload="auto"></audio>
 <div class="message">
 <h1>Ho ho ho&nbsp;!<br>Désolé du retard&nbsp;!</h1>
 <p>Un lutin farceur a voulu garder vos cadeaux… J’avais déjà livré tous les autres, et j’ai dû revenir exprès avant de repartir&nbsp;!</p>
@@ -38,5 +44,18 @@ p{margin:0 0 20px;text-wrap:balance}
 <p class="signe">Le Père Noël</p>
 </div>
 </main>
+<script>
+{
+// son.mp3 commence par 10 secondes de silence : c'est le délai avant la scène.
+const son = document.getElementById('son'), b = document.getElementById('baies');
+b.onclick = () => {
+  if (!son.paused) { son.pause(); son.currentTime = 0; return; }
+  son.currentTime = 0; son.volume = 1;
+  son.play().catch(() => b.classList.remove('arme'));
+};
+son.onplay = () => b.classList.add('arme');
+son.onpause = son.onended = () => b.classList.remove('arme');
+}
+</script>
 </body>
 </html>
