@@ -77,7 +77,7 @@ const LIEUX = [
   ['Papi Germain', 'à l’endroit de Papi Germain', 'Papi Germain'],
   ['Pigeon', 'chez le pigeon', 'Je suis un pigeon et j’adore vivre ici !']
 ];
-const DEFAUT = [0, 11, 12, 13].map(l => ({ l, t: null })), CLE = 'indices-noel', MAX = 10;
+const DEFAUT = [11, 12, 13].map(l => ({ l, t: null })), CLE = 'indices-noel', MAX = 10;
 const $ = id => document.getElementById(id);
 const copie = () => DEFAUT.map(f => ({ ...f }));
 let etat = copie();
@@ -129,7 +129,7 @@ $('feuilles').addEventListener('paste', e => {
   e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
 });
 $('plus').onclick = () => {
-  const libre = LIEUX.findIndex((_, k) => !etat.some(f => f.l === k));
+  const libre = LIEUX.findIndex((_, k) => k && !etat.some(f => f.l === k));
   etat.push({ l: libre < 0 ? 10 : libre, t: null }); garder(); dessiner();
 };
 $('moins').onclick = () => { etat.pop(); garder(); dessiner(); };
