@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7d1524">
+<title>La chasse de Noël</title>
+<style>
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:#7d1524;color:#fff4e2;font:20px/1.5 Georgia,"Times New Roman",serif;text-align:center;overflow-x:hidden}
+#neige{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:480px;margin:auto;padding:0 24px 48px}
+svg.boules{display:block;overflow:visible;width:100%;height:auto}
+.boule .verre{fill:#5f0d19;stroke:#b5545f;stroke-width:2;stroke-dasharray:5 6;transition:fill .8s}
+.boule .deco{opacity:0;transition:opacity .8s}
+.boule{transform-box:fill-box;transform-origin:50% 0}
+.boule.on .verre{fill:#f0bd4f;stroke:#ffe2a0;stroke-dasharray:none}
+.boule.on .deco{opacity:1}
+.boule.neuve{animation:balance 2.4s ease-out}
+@keyframes balance{0%{transform:rotate(0)}15%{transform:rotate(13deg)}35%{transform:rotate(-10deg)}55%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+h1{font-size:34px;line-height:1.1;font-weight:400;margin:4px 0 0}
+#compte{font-size:112px;line-height:1;margin:14px 0 6px;font-variant-numeric:lining-nums}
+#compte small{font-size:52px;color:#f3b9a9}
+p{margin:10px 0}
+#indice{background:#fff4e2;color:#4a0c16;padding:32px 24px;margin:26px 0;border-radius:6px;animation:ouvre .9s ease-out}
+#indice h2{font-size:22px;font-weight:400;margin:0 0 12px;color:#8f1a2b}
+#texte{font-size:28px;line-height:1.35;margin:0;white-space:pre-line;overflow-wrap:break-word}
+@keyframes ouvre{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+button{font:inherit;min-height:52px;padding:10px 24px;margin-top:22px;border:2px solid #f0bd4f;border-radius:30px;background:none;color:#fff4e2;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#pont{margin-top:22px}
+#qr{background:#fff;padding:14px;width:250px;margin:16px auto;border-radius:6px}
+#qr svg{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="neige" aria-hidden="true"></canvas>
+<main>
+<svg class="boules" viewBox="0 0 400 220" aria-hidden="true">
+<path d="M-60 6Q200 68 460 6" fill="none" stroke="#2f6b46" stroke-width="14" stroke-linecap="round"/>
+<path d="M-60 6Q200 68 460 6" fill="none" stroke="#4c9062" stroke-width="16" stroke-dasharray="3 9"/>
+<g id="boules"></g>
+</svg>
+<h1>La chasse de Noël</h1>
+<div aria-live="polite">
+<div id="compte"><span id="n">0</span><small> / 3</small></div>
+<p id="message"></p>
+<section id="indice" hidden><h2>Votre dernier indice</h2><p id="texte"></p></section>
+</div>
+<button id="reunir" type="button" hidden>Réunir nos téléphones</button>
+<section id="pont" hidden><p>Scannez ce code avec l’autre téléphone : il récupérera vos trouvailles.</p><div id="qr"></div></section>
+<noscript>Activez JavaScript pour jouer.</noscript>
+</main>
+<script>/*QRLIB*/</script>
+<script>
+{
+const DATA = /*DATA*/;
+const $ = id => document.getElementById(id);
+const CLE = 'chasse-noel';
+const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let trouves = [null, null, null];
+try { const s = JSON.parse(localStorage.getItem(CLE)); if (Array.isArray(s) && s.length === 3) trouves = s; } catch {}
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(trouves)); } catch {} };
+const hash = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+const octets = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+$('boules').innerHTML = [[80, 100], [200, 128], [320, 100]].map(([x, y]) =>
+  `<g class="boule"><path d="M${x} 34V${y - 34}" stroke="#ffe2a0" stroke-width="2"/><rect x="${x - 8}" y="${y - 40}" width="16" height="10" rx="2" fill="#ffe2a0"/><circle class="verre" cx="${x}" cy="${y + 6}" r="38"/><g class="deco"><path d="M${x - 36} ${y + 2}q12 -12 24 0t24 0t24 0" fill="none" stroke="#8f1a2b" stroke-width="5"/><path d="M${x - 33} ${y + 17}q11 -10 22 0t22 0t22 0" fill="none" stroke="#fff4e2" stroke-width="3"/><circle cx="${x - 14}" cy="${y - 14}" r="6" fill="#fff4e2"/></g></g>`).join('');
+
+async function dechiffrer() {
+  const cle = await crypto.subtle.importKey('raw', await hash(trouves.join('|')), 'AES-GCM', false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: octets(DATA.iv) }, cle, octets(DATA.texte)));
+}
+
+async function afficher(message, nouveaux = []) {
+  const n = trouves.filter(Boolean).length;
+  $('n').textContent = n;
+  document.querySelectorAll('.boule').forEach((b, i) => {
+    b.classList.toggle('on', !!trouves[i]);
+    b.classList.toggle('neuve', nouveaux.includes(i));
+  });
+  $('message').textContent = message || [
+    'Trouvez et scannez les 3 QR codes cachés dans la maison.',
+    'Bravo, le premier ! Il en reste deux à trouver.',
+    'Et de deux ! Plus qu’un seul à trouver.',
+    'Vous les avez tous trouvés !'][n];
+  $('reunir').hidden = n === 0;
+  $('pont').hidden = true;
+  if (n === 3) $('texte').textContent = await dechiffrer();
+  $('indice').hidden = n !== 3;
+}
+
+async function lire() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h) history.replaceState(null, '', location.pathname);
+  if (h === 'reset') {
+    trouves = [null, null, null]; garder();
+    return afficher('Compteur remis à zéro sur ce téléphone.');
+  }
+  if (!h) return afficher();
+  const nouveaux = []; let connu = false;
+  for (const t of h.split('.')) {
+    const i = DATA.ids.indexOf(hex(await hash(t)));
+    if (i < 0) continue;
+    connu = true;
+    if (!trouves[i]) { trouves[i] = t; nouveaux.push(i); }
+  }
+  garder();
+  const complet = trouves.every(Boolean);
+  await afficher(!connu ? 'Ce code ne fait pas partie de la chasse.' :
+    !nouveaux.length && !complet ? 'Celui-ci, vous l’avez déjà trouvé. Cherchez encore !' : '', nouveaux);
+}
+
+$('reunir').onclick = () => {
+  $('pont').hidden = !$('pont').hidden;
+  const q = qrcode(0, 'M');
+  q.addData(location.origin + location.pathname + '#' + trouves.filter(Boolean).join('.'));
+  q.make();
+  $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+  if (!$('pont').hidden) $('pont').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+};
+addEventListener('hashchange', () => { if (location.hash) lire(); });
+lire();
+
+const c = $('neige'), x = c.getContext('2d');
+const flocons = Array.from({ length: 50 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, v: .0004 + Math.random() * .0009 }));
+const taille = () => { c.width = innerWidth; c.height = innerHeight; };
+addEventListener('resize', taille); taille();
+const neige = t => {
+  x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = 'rgba(255,244,226,.5)';
+  for (const f of flocons) {
+    f.y = f.y > 1.02 ? -.02 : f.y + f.v;
+    x.beginPath(); x.arc((f.x + Math.sin(t / 3000 + f.r * 9) * .02) * c.width, f.y * c.height, f.r, 0, 7); x.fill();
+  }
+  if (!calme) requestAnimationFrame(neige);
+};
+neige(0);
+}
+</script>
+</body>
+</html>
