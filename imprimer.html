@@ -72,9 +72,12 @@ const LIEUX = [
   ['Manteaux', 'dans la poche d’un manteau', 'Je vous tiens chaud dehors et je vous attends pendu à la maison. Fouillez mes poches !'],
   ['Café', 'à côté du café', 'Sans moi, le matin, personne ne parle à personne. Même les lutins ont besoin de ma petite tasse !'],
   ['Sapin', 'dans le sapin', 'Je perds mes aiguilles mais je ne sais pas coudre. Regardez bien entre mes branches !'],
-  ['Autre cachette', 'dans la cachette choisie', 'Touchez ici pour écrire votre indice.']
+  ['Autre cachette', 'dans la cachette choisie', 'Touchez ici pour écrire votre indice.'],
+  ['Maison de Noël (persan)', 'dans la maison de Noël', 'من عاشق برف هستم!\nمن عاشق خانهٔ کریسمسی‌ام هستم!'],
+  ['Papi Germain', 'à l’endroit de Papi Germain', 'Papi Germain'],
+  ['Pigeon', 'chez le pigeon', 'Je suis un pigeon et j’adore vivre ici !']
 ];
-const DEFAUT = [0, 1, 4, 2].map(l => ({ l, t: null })), CLE = 'indices-noel', MAX = 10;
+const DEFAUT = [0, 11, 12, 13].map(l => ({ l, t: null })), CLE = 'indices-noel', MAX = 10;
 const $ = id => document.getElementById(id);
 const copie = () => DEFAUT.map(f => ({ ...f }));
 let etat = copie();
@@ -88,7 +91,7 @@ const GUIRLANDE = `<svg class="guirlande" viewBox="0 0 185 50" aria-hidden="true
 
 const ajuster = t => {
   const b = t.parentNode;
-  for (let s = 5.4; s >= 2.4; s -= .2) {
+  for (let s = t.textContent.length < 20 ? 9 : 5.4; s >= 2.4; s -= .2) {
     t.style.fontSize = s + 'cqw';
     if (t.offsetHeight <= b.clientHeight * .87) break;
   }
@@ -103,7 +106,7 @@ function dessiner() {
     return `<section class="bloc"><div class="reglage"><span>Feuille ${i + 1}, à cacher <b>${i ? LIEUX[etat[i - 1].l][1] : 'avec le fromage'}</b></span>
 <label>${der ? 'Mène à la clé :' : 'Mène à :'} <select id="lieu${i}" data-i="${i}">${LIEUX.map((l, k) => `<option value="${k}"${k === f.l ? ' selected' : ''}>${l[0]}</option>`).join('')}</select></label></div>
 <div class="feuille"><div class="cadre">${GUIRLANDE}<h2>${der ? 'Dernier indice !' : i ? 'Encore un indice !' : 'Ho ho ho ! Bien joué !'}</h2>
-<div class="bulle"><p class="texte" id="texte${i}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de l’indice ${i + 1}" spellcheck="false"></p></div>
+<div class="bulle"><p class="texte" dir="auto" id="texte${i}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de l’indice ${i + 1}" spellcheck="false"></p></div>
 <div class="pere">${$('pere').innerHTML}</div><p class="fin">${der ? 'Cette fois, la clé vous y attend !' : 'L’indice suivant vous y attend…'}<i>Le Père Noël</i></p></div></div></section>`;
   }).join('');
   document.querySelectorAll('.texte').forEach(t => {
@@ -127,7 +130,7 @@ $('feuilles').addEventListener('paste', e => {
 });
 $('plus').onclick = () => {
   const libre = LIEUX.findIndex((_, k) => !etat.some(f => f.l === k));
-  etat.push({ l: libre < 0 ? LIEUX.length - 1 : libre, t: null }); garder(); dessiner();
+  etat.push({ l: libre < 0 ? 10 : libre, t: null }); garder(); dessiner();
 };
 $('moins').onclick = () => { etat.pop(); garder(); dessiner(); };
 $('reset').onclick = () => { if (confirm('Effacer vos changements et revenir aux textes de départ ?')) { etat = copie(); garder(); dessiner(); } };
