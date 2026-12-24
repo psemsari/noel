@@ -6,26 +6,28 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Indices à imprimer</title>
 <style>
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic}
+@font-face{font-family:Naskh;src:url(fonts/noto-naskh-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
 *{box-sizing:border-box}
-body{margin:0;background:#12402f;color:#fff8ea;font:18px/1.4 Georgia,"Times New Roman",serif}
-.barre{position:sticky;top:0;z-index:2;background:#8c1626;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center}
-button,select{font:inherit;min-height:44px;padding:6px 16px;border:0;border-radius:22px;background:#fff8ea;color:#8c1626;cursor:pointer;max-width:100%}
+body{margin:0;background:#e6e0d3;color:#23352c;font:500 20px/1.4 Naskh,Cormorant,Georgia,serif}
+.barre{position:sticky;top:0;z-index:2;background:#23483a;color:#faf7f0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center}
+button,select{font:inherit;min-height:44px;padding:4px 16px;border:1px solid #23483a;border-radius:3px;background:#faf7f0;color:#23483a;cursor:pointer;max-width:100%}
 button:disabled{opacity:.45}
-:is(button,select,.texte):focus-visible{outline:3px solid #f0bd4f;outline-offset:2px}
+:is(button,select,.texte):focus-visible{outline:2px solid #a3292f;outline-offset:3px}
 .aide{max-width:210mm;margin:18px auto 0;padding:0 16px;text-align:center}
 .bloc{max-width:calc(210mm + 24px);margin:26px auto;padding:0 12px}
 .reglage{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.feuille{container-type:inline-size;width:100%;aspect-ratio:210/297;background:#fff;color:#3a1a1c;overflow:hidden;position:relative;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.cadre{position:absolute;inset:4.8cqw;border:1.2cqw solid #12402f;border-radius:4cqw;overflow:hidden}
-.guirlande{position:absolute;top:0;left:0;width:100%;display:block}
-h2{position:absolute;top:29cqw;left:0;right:0;margin:0;font-size:8.2cqw;line-height:1.1;color:#8c1626}
-.bulle{position:absolute;top:43cqw;left:5cqw;right:5cqw;height:45cqw;border:.7cqw solid #8c1626;border-radius:5cqw;background:#fff8ea;padding:3cqw 4cqw;display:flex;flex-direction:column;justify-content:center}
-.bulle::after{content:"";position:absolute;left:24cqw;bottom:-3.2cqw;width:5cqw;height:5cqw;background:#fff8ea;border:solid #8c1626;border-width:0 .7cqw .7cqw 0;transform:rotate(45deg)}
-.texte{margin:0;font-size:5.4cqw;line-height:1.35;white-space:pre-wrap;overflow-wrap:break-word;text-wrap:balance;border-radius:1cqw}
-.pere{position:absolute;left:0;right:0;bottom:0;height:37cqw;background:#12402f}
-.pere svg{position:absolute;left:4cqw;bottom:0;width:43cqw;display:block}
-.fin{position:absolute;right:4cqw;bottom:9cqw;width:38cqw;margin:0;font-size:4.6cqw;line-height:1.3;color:#fff8ea}
-.fin i{display:block;margin-top:2.5cqw;color:#f0bd4f}
+.feuille{container-type:inline-size;width:100%;aspect-ratio:210/297;background:#fff;color:#23352c;overflow:hidden;position:relative;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cadre{position:absolute;inset:5.5cqw;border:.16cqw solid #23483a}
+.branche{position:absolute;display:block}
+.haut{top:4.6cqw;right:4.6cqw;width:56cqw}
+.bas{bottom:4.6cqw;left:4.6cqw;width:38cqw;transform:rotate(180deg)}
+h2{position:absolute;top:50cqw;left:0;right:0;margin:0;font-size:5cqw;line-height:1.1;font-weight:500;font-style:italic;color:#a3292f}
+.zone{position:absolute;top:59cqw;left:11cqw;right:11cqw;height:38cqw;display:flex;flex-direction:column;justify-content:center}
+.texte{margin:0;font-size:7cqw;line-height:1.3;white-space:pre-wrap;overflow-wrap:break-word;text-wrap:balance}
+.texte:dir(rtl){line-height:1.75}
+.fin{position:absolute;right:13cqw;bottom:14cqw;width:42cqw;margin:0;text-align:right;font-size:3.9cqw;line-height:1.35;font-style:italic;text-wrap:balance}
 @page{size:A4 portrait;margin:0}
 @media print{
 body{background:#fff}
@@ -43,22 +45,6 @@ body{background:#fff}
 </div>
 <p class="aide">Choisissez les cachettes. Pour changer un texte, touchez-le directement sur la feuille. Seules les feuilles seront imprimées.</p>
 <div id="feuilles"></div>
-<template id="pere"><svg viewBox="0 0 400 350" role="img" aria-label="Le Père Noël fait coucou">
-<g><path d="M285 305L345 205" stroke="#c8203a" stroke-width="48" stroke-linecap="round"/><path d="M332 200l34 21" stroke="#fff" stroke-width="22" stroke-linecap="round"/><circle cx="361" cy="178" r="23" fill="#2b2b2b"/><circle cx="339" cy="177" r="10" fill="#2b2b2b"/></g>
-<path d="M70 350Q72 235 200 235T330 350Z" fill="#c8203a"/>
-<path d="M112 120Q130 12 236 24Q300 34 318 108L290 116Q276 82 262 78Q286 100 288 130Z" fill="#c8203a"/>
-<circle cx="308" cy="116" r="20" fill="#fff"/>
-<circle cx="112" cy="170" r="15" fill="#efb694"/><circle cx="288" cy="170" r="15" fill="#efb694"/>
-<rect x="114" y="112" width="172" height="120" rx="60" fill="#f7cbaa"/>
-<path d="M110 168Q92 330 200 340Q308 330 290 168Q276 212 240 204Q200 190 160 204Q124 212 110 168Z" fill="#fff"/>
-<path d="M176 232Q200 262 224 232Z" fill="#8c1626"/>
-<path d="M200 208Q172 190 142 222Q168 246 200 220Q232 246 258 222Q228 190 200 208Z" fill="#eee6d8"/>
-<circle cx="146" cy="190" r="13" fill="#ee9583"/><circle cx="254" cy="190" r="13" fill="#ee9583"/>
-<ellipse cx="200" cy="194" rx="17" ry="14" fill="#e8836f"/>
-<circle cx="168" cy="166" r="7" fill="#2b2b2b"/><circle cx="232" cy="166" r="7" fill="#2b2b2b"/>
-<path d="M150 149q17 -12 32 -2M218 147q15 -10 32 2" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-<rect x="98" y="102" width="204" height="36" rx="18" fill="#fff"/>
-</svg></template>
 <script>
 {
 const LIEUX = [
@@ -86,14 +72,13 @@ try {
   if (Array.isArray(s) && s.length && s.length <= MAX && s.every(f => LIEUX[f.l])) etat = s;
 } catch {}
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch {} };
-const boule = (x, y, c) => `<path d="M${x} 11V${y - 8}" stroke="#d9a02f" stroke-width=".7"/><rect x="${x - 2}" y="${y - 9.5}" width="4" height="3" fill="#d9a02f"/><circle cx="${x}" cy="${y}" r="7" fill="${c}"/><path d="M${x - 6.6} ${y}q3.3 -3 6.6 0t6.6 0" fill="none" stroke="#fff8ea" stroke-width="1"/>`;
-const GUIRLANDE = `<svg class="guirlande" viewBox="0 0 185 50" aria-hidden="true">${boule(30, 27, '#f0bd4f')}${boule(62, 34, '#c8203a')}${boule(92.5, 28, '#f0bd4f')}${boule(123, 34, '#c8203a')}${boule(155, 27, '#f0bd4f')}<path d="M-5 3Q92 23 190 3" fill="none" stroke="#2f6b46" stroke-width="6"/><path d="M-5 3Q92 23 190 3" fill="none" stroke="#5a9d70" stroke-width="7" stroke-dasharray="1.2 3.6"/></svg>`;
+const RANGS = ['Premier', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième', 'Sixième', 'Septième', 'Huitième', 'Neuvième'];
 
 const ajuster = t => {
   const b = t.parentNode;
-  for (let s = t.textContent.length < 20 ? 9 : 5.4; s >= 2.4; s -= .2) {
+  for (let s = t.textContent.length < 20 ? 11 : t.matches(':dir(rtl)') ? 6 : 7; s >= 2.4; s -= .2) {
     t.style.fontSize = s + 'cqw';
-    if (t.offsetHeight <= b.clientHeight * .87) break;
+    if (t.offsetHeight <= b.clientHeight) break;
   }
 };
 
@@ -105,9 +90,10 @@ function dessiner() {
     const der = i === n - 1;
     return `<section class="bloc"><div class="reglage"><span>Feuille ${i + 1}, à cacher <b>${i ? LIEUX[etat[i - 1].l][1] : 'avec le fromage'}</b></span>
 <label>${der ? 'Mène à la clé :' : 'Mène à :'} <select id="lieu${i}" data-i="${i}">${LIEUX.map((l, k) => `<option value="${k}"${k === f.l ? ' selected' : ''}>${l[0]}</option>`).join('')}</select></label></div>
-<div class="feuille"><div class="cadre">${GUIRLANDE}<h2>${der ? 'Dernier indice !' : i ? 'Encore un indice !' : 'Ho ho ho ! Bien joué !'}</h2>
-<div class="bulle"><p class="texte" dir="auto" id="texte${i}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de l’indice ${i + 1}" spellcheck="false"></p></div>
-<div class="pere">${$('pere').innerHTML}</div><p class="fin">${der ? 'Cette fois, la clé vous y attend !' : 'L’indice suivant vous y attend…'}<i>Le Père Noël</i></p></div></div></section>`;
+<div class="feuille"><div class="cadre"></div><img class="branche haut" src="branche.svg" alt=""><img class="branche bas" src="branche.svg" alt="">
+<h2>${der ? 'Dernier' : RANGS[i]} indice</h2>
+<div class="zone"><p class="texte" dir="auto" id="texte${i}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de l’indice ${i + 1}" spellcheck="false"></p></div>
+<p class="fin">${der ? 'Cette fois, la clé vous y attend.' : 'L’indice suivant vous y attend.'}</p></div></section>`;
   }).join('');
   document.querySelectorAll('.texte').forEach(t => {
     const f = etat[t.dataset.i];
@@ -136,6 +122,7 @@ $('moins').onclick = () => { etat.pop(); garder(); dessiner(); };
 $('reset').onclick = () => { if (confirm('Effacer vos changements et revenir aux textes de départ ?')) { etat = copie(); garder(); dessiner(); } };
 $('imprimer').onclick = () => print();
 dessiner();
+document.fonts.ready.then(() => document.querySelectorAll('.texte').forEach(ajuster));
 }
 </script>
 </body>
